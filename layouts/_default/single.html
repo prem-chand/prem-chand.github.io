@@ -3,7 +3,7 @@
   <header class="post-header">
     {{ if and .Date (eq .Section "posts") }}
     <p class="entry-label">
-      [<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>]
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
       {{ with .Params.categories }}{{ delimit . " · " }} · {{ end }}{{ .ReadingTime }} min read
     </p>
     {{ end }}
@@ -13,7 +13,7 @@
 
   {{ if .Params.toc }}
   <nav class="toc" aria-labelledby="toc-title">
-    <p class="toc-title" id="toc-title">[contents]</p>
+    <p class="toc-title" id="toc-title">contents</p>
     {{ .TableOfContents }}
   </nav>
   {{ end }}

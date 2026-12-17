@@ -1,57 +1,61 @@
 ---
 name: Prem Chand
-description: Monospace terminal-panel personal site over an animated optimization-landscape background
+description: "Phase portrait" personal site: rounded cards in Plex Mono over an animated vector-field background
 ---
 
 # Design system
 
 ## Feel
-Quiet, technical, a little playful. Everything is set in one monospace face on a black
-background. Content sits in bordered panels in a narrow centred column. Behind the panels,
-a dot field draws an optimization surface, and visitors can drop balls that roll downhill
-by gradient descent with momentum.
+Calm and technical, with a nod to dynamics and control. Text is set in a monospace face,
+headings in a matching sans. Content sits in one rounded card in a narrow centred column.
+Behind it, particles stream along the vector field of a 2D dynamical system, and visitors
+can release tracers that follow the flow until they settle.
 
 ## Themes
-Two palettes, switched by the `[mono]`/`[amber]` toggle in the nav and saved in
-`localStorage` (`theme`). Both are dark.
+Switched by the toggle in the top bar and saved in `localStorage` (`theme`).
 
-| Token | mono | amber |
+| Token | night (default) | paper |
 | --- | --- | --- |
-| background | `#000` | near-black brown |
-| panel | translucent black | translucent brown-black |
-| border | `#2b2b2b` | `#3f2a0c` |
-| heading | `#fff` | `#ffab3d` |
-| text | `#d0d0d0` | `#e8962f` |
-| dim (labels, meta) | `#8f8f8f` | `#b0772f` |
+| background | `#0b0f14` blue-black | `#f5f3ee` warm paper |
+| card | translucent `#10161e` | translucent white |
+| border | `#223040` | `#d8d2c4` |
+| heading | `#eef3f7` | `#14191f` |
+| text | `#c3ccd5` | `#2b323a` |
+| dim (labels, meta) | `#8796a5` | `#5c6670` |
+| accent | teal `#5eead4` | deep teal `#0f766e` |
+| tracer | warm orange | burnt orange |
 
-All text colours pass WCAG AA (4.5:1) on their background. Print styles switch to black on white.
+All text colours pass WCAG AA (4.5:1). Print styles switch to black on white.
 
 ## Type
-- JetBrains Mono, 15px base, line height 1.65. No second family.
-- Headings use weight, not size jumps. `h2` sections carry a thin rule under them.
-- Links and actions are lowercase.
+- IBM Plex Mono for body text, labels and code, 15px, line height 1.7.
+- IBM Plex Sans (500/600) for headings and the site name.
+- Labels are small uppercase with letter spacing.
 
 ## Layout
-- `.shell`: max width 680px, centred.
-- `.panel`: 1px border on the translucent panel colour. The nav, the page body and the
-  footer controls are each a panel.
-- Below the footer, `.playground` leaves empty space so the landscape can be played with.
+- `.shell`: max width 720px, centred.
+- Top bar: site name with a ringed accent dot, nav links with an accent underline for the
+  current page, pill-shaped theme toggle. A single rule below it, no box.
+- `.card`: the main content, 10px radius, soft shadow, light blur over the background.
+- Footer: phase portrait controls, links, copyright and "top" link on one rule.
 
 ## Patterns
-- **Entry**: a dim label line in brackets (`[2022] Journal · RA-L`), a bold title,
-  then authors or a summary, then bracketed links (`[pdf] [abstract] [bibtex]`).
-- **Bracket links**: `.bracket` adds `[` `]` with CSS.
-- **Tags**: joined with ` · `.
-- **Buttons**: `.btn`, a bordered box with no fill.
-- **Back to top**: bordered button at the bottom right.
+- **Numbered sections**: `h2` inside `.page` gets a counter (`01`, `02`) in the accent
+  colour and a rule that runs to the right edge.
+- **Entry**: thin accent bar on the left, uppercase label (`2022 · journal · RA-L`),
+  title, then authors or a summary, then link chips.
+- **Chips**: rounded outline pills for `pdf ↗`, `abstract ▾`, `bibtex ▾`.
+- **Topics**: filled pills on the home page.
+- **Buttons**: rounded pills; the first action is filled with the accent.
+- **Research directions** show their equation in the accent colour above the title.
 
-## Landscape (`assets/js/landscape.js`)
-- Surfaces: six-hump camel (default), Himmelblau, Rosenbrock, Rastrigin. Choice saved in
-  `localStorage` (`surface`).
-- Click empty background to add a ball (up to 3). Press `c` to clear.
-- Pauses when the tab is hidden. With `prefers-reduced-motion`, draws a still field.
+## Background (`assets/js/flowfield.js`)
+- Systems: Van der Pol (default), damped pendulum, Duffing double well, Hopf normal form.
+  Choice saved in `localStorage` (`flow`).
+- Click empty background to release a tracer (up to 3). Press `c` to clear.
+- Pauses when the tab is hidden. With `prefers-reduced-motion`, draws one still set of streamlines.
 
 ## Content sources
-- Publications: `data/publications.yaml` (shown on home where `selected: true` and on `/research/`).
+- Publications: `data/publications.yaml` (home shows those with `selected: true`; all on `/research/`).
 - Research directions: `data/directions.yaml`.
-- Site handle, headline and topics: `hugo.toml` `[params]`.
+- Headline and topics: `hugo.toml` `[params]`.

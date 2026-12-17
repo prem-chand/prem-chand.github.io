@@ -12,7 +12,6 @@ linkedin = "premchand17"
 role = "Controls Team Lead"
 company = "Strider Robotics"
 location = "Bengaluru, India"
-handle = "p.chand"
 headline = "Learning-Based Control for Legged Robots"
 topics = ["Reinforcement Learning", "PPO", "Sim-to-Real Transfer", "Actuator System Identification", "Legged Locomotion", "Model Predictive Control", "Optimization"]
 

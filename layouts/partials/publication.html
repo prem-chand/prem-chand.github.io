@@ -1,21 +1,21 @@
 {{- /* One publication entry. Context: a map from data/publications.yaml */ -}}
 <article class="entry">
-  <p class="entry-label">[{{ .year }}] {{ .type }}{{ with .venue_short }} · {{ . }}{{ end }}</p>
+  <p class="entry-label"><span class="key">{{ .year }}</span> · {{ .type }}{{ with .venue_short }} · {{ . }}{{ end }}</p>
   <h3 class="entry-title">{{ .title }}</h3>
   <p class="entry-authors">{{ replace .authors "P. Chand" "<strong>P. Chand</strong>" | safeHTML }}</p>
   {{ with .venue }}<p class="entry-venue">{{ . }}</p>{{ end }}
   <div class="entry-links">
-    {{ with .pdf }}<a href="{{ . | relURL }}" class="bracket" rel="noopener">pdf<span class="visually-hidden"> of {{ $.title }}</span></a>{{ end }}
-    {{ with .code }}<a href="{{ . }}" class="bracket" rel="noopener noreferrer">code</a>{{ end }}
+    {{ with .pdf }}<a href="{{ . | relURL }}" class="chip" rel="noopener">pdf ↗<span class="visually-hidden"> of {{ $.title }}</span></a>{{ end }}
+    {{ with .code }}<a href="{{ . }}" class="chip" rel="noopener noreferrer">code ↗</a>{{ end }}
     {{ with .abstract }}
     <details class="entry-more">
-      <summary class="bracket">abstract</summary>
+      <summary class="chip">abstract</summary>
       <p class="entry-abstract">{{ . }}</p>
     </details>
     {{ end }}
     {{ with .bibtex }}
     <details class="entry-more">
-      <summary class="bracket">bibtex</summary>
+      <summary class="chip">bibtex</summary>
       <pre class="bibtex"><code>{{ . }}</code></pre>
     </details>
     {{ end }}

@@ -1,12 +1,13 @@
 {{ define "main" }}
+<p class="kicker">{{ .Site.Params.role }} · {{ .Site.Params.company }}</p>
 <h1>{{ .Site.Params.headline }}</h1>
 <p class="lede">
-  {{ .Site.Params.role }} at {{ .Site.Params.company }}, {{ .Site.Params.location }}.
+  Based in {{ .Site.Params.location }}.
   I train reinforcement learning policies that make legged robots walk, then do the unglamorous work of making them survive contact with reality.
 </p>
-<p class="topics"><span class="dim">topics:</span> {{ delimit .Site.Params.topics " · " }}</p>
+<ul class="topics" aria-label="Topics">{{ range .Site.Params.topics }}<li>{{ . }}</li>{{ end }}</ul>
 <p class="actions">
-  <a href="{{ "/research/" | relURL }}" class="btn">view research</a>
+  <a href="{{ "/research/" | relURL }}" class="btn btn-primary">view research</a>
   <a href="{{ "/posts/" | relURL }}" class="btn">read writing</a>
   <a href="{{ "/about/" | relURL }}" class="btn">about me</a>
   <a href="{{ "/contact/" | relURL }}" class="btn">contact</a>
@@ -17,7 +18,7 @@
   <div class="entries">
     {{ range where site.Data.publications "selected" true }}{{ partial "publication.html" . }}{{ end }}
   </div>
-  <p class="more"><a href="{{ "/research/" | relURL }}">all research -&gt;</a></p>
+  <p class="more"><a href="{{ "/research/" | relURL }}">all research →</a></p>
 </section>
 
 {{ $posts := where .Site.RegularPages "Section" "posts" }}
@@ -27,7 +28,7 @@
   <div class="entries">
     {{ range first 3 .ByDate.Reverse }}{{ partial "post-entry.html" . }}{{ end }}
   </div>
-  <p class="more"><a href="{{ "/posts/" | relURL }}">all writing -&gt;</a></p>
+  <p class="more"><a href="{{ "/posts/" | relURL }}">all writing →</a></p>
 </section>
 {{ end }}
 {{ end }}

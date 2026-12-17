@@ -1,7 +1,7 @@
 {{ define "main" }}
 <h1>{{ .Title }}</h1>
 {{ with .Content }}<div class="lede">{{ . }}</div>{{ end }}
-{{ if eq .Section "posts" }}<p class="dim small"><a href="{{ "/posts/index.xml" | relURL }}">[rss]</a></p>{{ end }}
+{{ if eq .Section "posts" }}<p class="dim small"><a href="{{ "/posts/index.xml" | relURL }}">rss feed</a></p>{{ end }}
 
 {{ $pages := where .Pages "Title" "!=" "" }}
 {{ if $pages }}

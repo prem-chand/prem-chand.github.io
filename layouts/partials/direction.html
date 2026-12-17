@@ -1,0 +1,7 @@
+{{- /* One research direction. Context: a map from data/directions.yaml */ -}}
+<article class="entry">
+  <p class="entry-label">[{{ .key }}] {{ .label }}</p>
+  <h3 class="entry-title">{{ .title }}</h3>
+  <p class="entry-body">{{ .summary }}</p>
+  {{ with .tags }}<p class="entry-tags">{{ delimit . " · " }}</p>{{ end }}
+</article>

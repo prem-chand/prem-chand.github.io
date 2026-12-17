@@ -1,54 +1,37 @@
 {{ define "main" }}
-<article>
-  <header>
-    <h1>{{ .Title }}</h1>
-    {{ if .Date }}
-    <p class="post-meta">
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
-      <span class="meta-sep">&middot;</span>
-      <span class="reading-time">{{ .ReadingTime }} min read</span>
-      {{ with .Params.categories }}
-      <span class="meta-sep">&middot;</span>
-      {{ range first 1 . }}<span class="category-badge">{{ . }}</span>{{ end }}
-      {{ end }}
+<article class="post">
+  <header class="post-header">
+    {{ if and .Date (eq .Section "posts") }}
+    <p class="entry-label">
+      [<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>]
+      {{ with .Params.categories }}{{ delimit . " · " }} · {{ end }}{{ .ReadingTime }} min read
     </p>
     {{ end }}
-    {{ with .Params.tags }}
-    <div class="post-tags post-tags-header">
-      {{ range . }}<a href="{{ "/tags/" | relURL }}{{ . | urlize }}/" class="tag">{{ . }}</a>{{ end }}
-    </div>
-    {{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.tags }}<p class="entry-tags">{{ range $i, $t := . }}{{ if $i }} · {{ end }}<a href="{{ "/tags/" | relURL }}{{ $t | urlize }}/">{{ $t }}</a>{{ end }}</p>{{ end }}
   </header>
+
   {{ if .Params.toc }}
   <nav class="toc" aria-labelledby="toc-title">
-    <p class="toc-title" id="toc-title">Contents</p>
+    <p class="toc-title" id="toc-title">[contents]</p>
     {{ .TableOfContents }}
   </nav>
   {{ end }}
+
   <div class="content">
     {{ .Content }}
   </div>
-  {{ with .Params.tags }}
-  <footer class="post-footer">
-    <div class="post-tags">
-      {{ range . }}<a href="{{ "/tags/" | relURL }}{{ . | urlize }}/" class="tag">{{ . }}</a>{{ end }}
-    </div>
-  </footer>
-  {{ end }}
 </article>
 
+{{ if eq .Section "posts" }}
 {{ $related := .Site.RegularPages.Related . | first 3 }}
 {{ with $related }}
-<aside class="related-posts">
-  <h3>Related posts</h3>
-  <ul>
-    {{ range . }}
-    <li>
-      <a href="{{ .Permalink }}">{{ .Title }}</a>
-      <span class="related-meta">{{ .Date.Format "Jan 2006" }}{{ with .Params.categories }} &middot; {{ index . 0 }}{{ end }}</span>
-    </li>
-    {{ end }}
-  </ul>
+<aside class="related" aria-labelledby="related-title">
+  <h2 id="related-title">Related</h2>
+  <div class="entries">
+    {{ range . }}{{ partial "post-entry.html" . }}{{ end }}
+  </div>
 </aside>
+{{ end }}
 {{ end }}
 {{ end }}

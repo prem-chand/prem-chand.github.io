@@ -12,6 +12,9 @@ linkedin = "premchand17"
 role = "Controls Team Lead"
 company = "Strider Robotics"
 location = "Bengaluru, India"
+handle = "p.chand"
+headline = "Learning-Based Control for Legged Robots"
+topics = ["Reinforcement Learning", "PPO", "Sim-to-Real Transfer", "Actuator System Identification", "Legged Locomotion", "Model Predictive Control", "Optimization"]
 
 [markup]
   [markup.goldmark]
@@ -43,21 +46,26 @@ location = "Bengaluru, India"
 [menu]
 [[menu.main]]
 identifier = "home"
-name = "Home"
+name = "home"
 url = "/"
 weight = 1
 [[menu.main]]
-identifier = "publications"
-name = "Publications"
-url = "/publications/"
+identifier = "research"
+name = "research"
+url = "/research/"
 weight = 2
 [[menu.main]]
 identifier = "posts"
-name = "Posts"
+name = "writing"
 url = "/posts/"
 weight = 3
 [[menu.main]]
 identifier = "about"
-name = "About"
+name = "about"
 url = "/about/"
 weight = 4
+[[menu.main]]
+identifier = "contact"
+name = "contact"
+url = "/contact/"
+weight = 5

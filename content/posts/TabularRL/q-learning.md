@@ -15,23 +15,23 @@ tags:
   - Model-Free
 ---
 
-Q-Learning is the most famous reinforcement learning algorithm. It learns the optimal action-value function directly, regardless of the policy being followed. This off-policy property makes Q-Learning remarkably versatile and forms the foundation for many modern deep RL algorithms.
+Q-Learning is the most famous reinforcement learning algorithm. It learns the optimal action-value function directly, whatever policy the agent follows. This off-policy property makes Q-Learning very versatile. It is also the foundation for many modern deep RL algorithms.
 
 ---
 
-## The Core Idea
+## Core Idea
 
-Q-Learning updates toward the **best possible** next action, not the action actually taken:
+Q-Learning updates toward the best possible next action, not the action that the agent actually takes:
 
 $$Q(s,a) \leftarrow Q(s,a) + \alpha \left[ r + \gamma \max_{a'} Q(s',a') - Q(s,a) \right]$$
 
-The key difference from SARSA: we use $\max_{a'} Q(s',a')$ instead of $Q(s',a')$ where $a'$ is the action we would take.
+The main difference from SARSA is the target. Q-Learning uses $\max_{a'} Q(s',a')$. SARSA uses $Q(s',a')$, where $a'$ is the action that the agent would take.
 
-This means:
-- **Behavior policy:** Can be anything (usually $\varepsilon$-greedy for exploration)
-- **Target policy:** Always greedy (optimal)
+As a result:
+- **Behavior policy:** Can be any policy (usually $\varepsilon$-greedy, for exploration).
+- **Target policy:** Always greedy (optimal).
 
-Q-Learning directly learns $Q^*$ even while exploring.
+Q-Learning learns $Q^*$ directly, even while it explores.
 
 ---
 
@@ -137,19 +137,19 @@ def q_learning(env, num_episodes, gamma=0.99, alpha=0.1, epsilon=0.1):
 
 ### 1. Off-Policy Learning
 
-Q-Learning separates:
-- **Behavior policy:** What we do (e.g., $\varepsilon$-greedy)
-- **Target policy:** What we learn (greedy/optimal)
+Q-Learning keeps two policies apart:
+- **Behavior policy:** What the agent does (for example, $\varepsilon$-greedy).
+- **Target policy:** What the agent learns (greedy, optimal).
 
-This enables learning from exploratory behavior, replayed experiences, or even demonstrations.
+Thus Q-Learning can learn from exploratory behavior, replayed experience, or demonstrations.
 
 ### 2. Convergence
 
-Q-Learning is guaranteed to converge to $Q^*$ under Robbins-Monro conditions on $\alpha$, provided all state-action pairs are visited infinitely often.
+Q-Learning converges to $Q^*$ under the Robbins-Monro conditions on $\alpha$, if the agent visits all state-action pairs infinitely often.
 
 ### 3. Simpler Loop
 
-Unlike SARSA, Q-Learning doesn't need to track the next action for the update—we just take the max:
+SARSA must know the next action before the update. Q-Learning does not. It takes the max:
 
 ```python
 # SARSA: need a' before update
@@ -162,11 +162,11 @@ Q[s,a] += alpha * (r + gamma * max(Q[s']) - Q[s,a])
 
 ### 4. Maximization Bias
 
-Q-Learning can **overestimate** values due to using max over noisy estimates:
+Q-Learning can overestimate values, because it takes the max over noisy estimates:
 
 $$\mathbb{E}[\max_a Q(s',a)] \geq \max_a \mathbb{E}[Q(s',a)]$$
 
-The max operator preferentially selects overestimated actions. This is addressed by [Double Q-Learning](../double-q-learning).
+The max operator tends to select actions with overestimated values. [Double Q-Learning](../double-q-learning) addresses this problem.
 
 ---
 
@@ -182,7 +182,7 @@ The max operator preferentially selects overestimated actions. This is addressed
 
 ---
 
-## The Cliff Walking Example (Revisited)
+## Cliff Walking Example (Revisited)
 
 In the cliff environment:
 
@@ -191,10 +191,10 @@ Start → [ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ] → Goal
         [C][C][C][C][C][C][C][C][C][C][C]  (Cliff: -100 reward)
 ```
 
-- **Q-Learning:** Learns the optimal path along the cliff edge (shortest)
-- **SARSA:** Learns a safer path away from the cliff
+- **Q-Learning:** Learns the optimal (shortest) path along the cliff edge.
+- **SARSA:** Learns a safer path away from the cliff.
 
-During training, Q-Learning might suffer more cliff falls (due to $\varepsilon$-greedy exploration), but its final greedy policy is optimal. The learned Q-values reflect what's optimal assuming perfect execution.
+During training, Q-Learning can fall off the cliff more often, because of $\varepsilon$-greedy exploration. But its final greedy policy is optimal. The learned Q-values show what is optimal if the agent executes its actions perfectly.
 
 ---
 
@@ -202,28 +202,28 @@ During training, Q-Learning might suffer more cliff falls (due to $\varepsilon$-
 
 Q-Learning is the foundation for:
 
-1. **Deep Q-Networks (DQN):** Replace the Q-table with a neural network
-2. **Double DQN:** Address maximization bias in deep RL
-3. **Prioritized Experience Replay:** Learn more from important transitions
-4. **Rainbow:** Combine multiple improvements
+1. **Deep Q-Networks (DQN):** Replace the Q-table with a neural network.
+2. **Double DQN:** Address maximization bias in deep RL.
+3. **Prioritized Experience Replay:** Learn more from important transitions.
+4. **Rainbow:** Combine multiple improvements.
 
-Understanding tabular Q-Learning deeply is essential before scaling to function approximation.
+A good understanding of tabular Q-Learning is necessary before you move to function approximation.
 
 ---
 
 ## When to Use Q-Learning
 
 **Strengths:**
-- Learns optimal policy directly
+- Learns the optimal policy directly
 - Can learn from any exploration strategy
-- Simple and well-understood
+- Simple and well understood
 
 **Limitations:**
 - Maximization bias can slow convergence
 - Aggressive in risky environments during learning
 
-**Best for:** General-purpose control where you want the optimal policy and can tolerate some exploration cost during training.
+**Best for:** General-purpose control, where you want the optimal policy and can accept some exploration cost during training.
 
 ---
 
-*Next: [Double Q-Learning](../double-q-learning) — eliminate maximization bias for more stable learning.*
+*Next: [Double Q-Learning](../double-q-learning). Remove maximization bias for more stable learning.*

@@ -15,21 +15,21 @@ tags:
   - Model-Free
 ---
 
-SARSA (State-Action-Reward-State-Action) is a temporal difference control algorithm that learns by bootstrapping from the next action actually taken by the policy. As an on-policy method, it learns the value of the policy being followed, including exploration.
+SARSA (State-Action-Reward-State-Action) is a temporal difference (TD) control algorithm. It bootstraps from the next action that the policy actually takes. SARSA is an on-policy method: it learns the value of the policy that it follows, exploration included.
 
 ---
 
-## The Core Idea
+## Core Idea
 
-SARSA combines the strengths of Monte Carlo (learning from experience) and Dynamic Programming (bootstrapping):
+SARSA combines two ideas: learning from experience, as in Monte Carlo, and bootstrapping, as in dynamic programming:
 
-1. Take action $a$ in state $s$, observe reward $r$ and next state $s'$
-2. Choose next action $a'$ using the same $\varepsilon$-greedy policy
-3. Update Q using the **TD error**: the difference between the bootstrap target and current estimate
+1. Take action $a$ in state $s$. Observe reward $r$ and next state $s'$.
+2. Choose the next action $a'$ with the same $\varepsilon$-greedy policy.
+3. Update Q with the TD error. The TD error is the difference between the bootstrap target and the current estimate.
 
 $$Q(s,a) \leftarrow Q(s,a) + \alpha \left[ r + \gamma Q(s',a') - Q(s,a) \right]$$
 
-The name comes from the quintuple used in the update: $(S, A, R, S', A')$.
+The name comes from the five values that the update uses: $(S, A, R, S', A')$.
 
 ---
 
@@ -145,30 +145,30 @@ def sarsa(env, num_episodes, gamma=0.99, alpha=0.1, epsilon=0.1):
 
 $$\delta_t = r_{t+1} + \gamma Q(s_{t+1}, a_{t+1}) - Q(s_t, a_t)$$
 
-This is the one-step bootstrap estimate minus the current estimate. Positive TD errors mean we underestimated; negative means we overestimated.
+The TD error is the one-step bootstrap estimate minus the current estimate. A positive TD error means that we underestimated the value. A negative TD error means that we overestimated it.
 
 ### 2. On-Policy Learning
 
-SARSA uses the same policy for both:
-- **Behavior:** Selecting actions during episodes
-- **Target:** Computing the bootstrap value
+SARSA uses the same policy for two jobs:
+- **Behavior:** It selects the actions during episodes.
+- **Target:** It gives the bootstrap value.
 
-This means SARSA learns $Q^{\pi_\varepsilon}$, not $Q^*$. The learned Q-values reflect the cost of exploration.
+Thus SARSA learns $Q^{\pi_\varepsilon}$, not $Q^*$. The learned Q-values include the cost of exploration.
 
 ### 3. Bootstrapping Trade-off
 
-Unlike Monte Carlo, SARSA updates at every step using estimated values:
-- **Lower variance:** One step of randomness vs. entire episode
-- **Introduces bias:** We're using estimates, not true returns
+Monte Carlo updates at the end of an episode. SARSA updates at every step, from estimated values:
+- **Lower variance:** The target has one step of randomness, not a full episode.
+- **Bias:** The target uses estimates, not true returns.
 
 ### 4. Learning Rate
 
-- **Constant $\alpha$:** Tracks non-stationarity but doesn't fully converge
-- **Decaying $\alpha$:** Robbins-Monro conditions ($\sum \alpha = \infty$, $\sum \alpha^2 < \infty$) guarantee convergence
+- **Constant $\alpha$:** Tracks non-stationarity, but does not fully converge.
+- **Decaying $\alpha$:** The Robbins-Monro conditions ($\sum \alpha = \infty$, $\sum \alpha^2 < \infty$) guarantee convergence.
 
-### 5. Terminal State Handling
+### 5. Terminal States
 
-When $s'$ is terminal, the target is just $r$ (no future value to bootstrap from).
+When $s'$ is terminal, the target is only $r$. There is no future value to bootstrap from.
 
 ---
 
@@ -184,19 +184,19 @@ When $s'$ is terminal, the target is just $r$ (no future value to bootstrap from
 
 ---
 
-## The Cliff Walking Example
+## Cliff Walking Example
 
-SARSA's on-policy nature makes it **safer** in dangerous environments. Consider a cliff-walking problem:
+Because SARSA is on-policy, it is safer in dangerous environments. Consider a cliff-walking problem:
 
 ```
 Start → [ ][ ][ ][ ][ ][ ][ ][ ][ ][ ][ ] → Goal
         [C][C][C][C][C][C][C][C][C][C][C]  (Cliff: -100 reward)
 ```
 
-- **SARSA:** Learns to take the safe path along the top, accounting for occasional random exploratory moves that might fall off the cliff
-- **Q-Learning:** Learns the optimal path along the cliff edge, which is risky during exploration
+- **SARSA:** Learns the safe path along the top. This path allows for random exploratory moves that can fall off the cliff.
+- **Q-Learning:** Learns the optimal path along the cliff edge. This path is risky during exploration.
 
-SARSA's learned policy reflects the reality of $\varepsilon$-greedy exploration.
+The policy that SARSA learns includes the effect of $\varepsilon$-greedy exploration.
 
 ---
 
@@ -204,15 +204,15 @@ SARSA's learned policy reflects the reality of $\varepsilon$-greedy exploration.
 
 **Strengths:**
 - Safer in risky environments
-- Accounts for exploration cost
-- Online learning (updates every step)
+- Includes the cost of exploration
+- Learns online (updates at every step)
 
 **Limitations:**
-- Doesn't learn optimal policy directly
-- Performance depends on exploration strategy
+- Does not learn the optimal policy directly
+- Performance depends on the exploration strategy
 
-**Best for:** Problems where exploration has real costs (robotics, trading), or when you want the learned policy to be safe even with occasional random actions.
+**Best for:** Problems where exploration has real costs (robotics, trading), or where the learned policy must stay safe with occasional random actions.
 
 ---
 
-*Next: [Q-Learning](../q-learning) — learn the optimal policy directly with off-policy TD control.*
+*Next: [Q-Learning](../q-learning). Learn the optimal policy directly with off-policy TD control.*

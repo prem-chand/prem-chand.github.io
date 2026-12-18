@@ -1,6 +1,6 @@
 ---
 title: "What This Blog Is About"
-description: "A quick overview of the topics I write about—control systems, optimization, reinforcement learning, and robotics—and what you can expect from this blog."
+description: "The topics I write about (control systems, optimization, reinforcement learning and robotics) and what you can expect from this blog."
 date: 2025-03-23T10:00:00+00:00
 draft: false
 slug: "about-this-blog"
@@ -13,24 +13,24 @@ tags:
   - Optimization
 ---
 
-I'm a controls engineer working on robotics at Strider Robotics. This blog is where I write up things I find technically interesting—mostly at the intersection of control systems, optimization, and machine learning.
+I'm a controls engineer working on robotics at Strider Robotics. On this blog, I write about technical topics that interest me. Most of them are where control systems, optimization and machine learning meet.
 
 ## What you'll find here
 
-**Control Systems & Robotics** — Model Predictive Control, legged locomotion, real-time trajectory optimization. Practical guides with Python and MuJoCo.
+**Control Systems & Robotics:** Model Predictive Control, legged locomotion and real-time trajectory optimization. These are practical guides with Python and MuJoCo.
 
-**Optimization** — Interior point methods, quadratic programming, convex optimization as it applies to control and learning problems.
+**Optimization:** interior point methods, quadratic programming, and convex optimization for control and learning problems.
 
-**Reinforcement Learning** — Starting from tabular methods (value iteration, Q-learning, SARSA) and building up toward deep RL. I try to derive everything from first principles.
+**Reinforcement Learning:** the series starts with tabular methods (value iteration, Q-learning, SARSA) and builds up to deep RL. I try to derive everything from first principles.
 
-**Deep Learning** — Occasionally, foundational topics like convolution, optimizers, and architectures when they connect to something I'm working on.
+**Deep Learning:** sometimes I write about basic topics such as convolution, optimizers and architectures, when they connect to my current work.
 
 ## Who this is for
 
-If you're a researcher, engineer, or student who learns best by seeing the math spelled out alongside working code—this is aimed at you. I try to write posts that I would have wanted to read when I was first learning these topics.
+These posts are for researchers, engineers and students who learn best when they see the math next to working code. I try to write the posts that I wanted to read when I first learned these topics.
 
 ## How the content is organized
 
-Posts are grouped into series where the topics connect. The [Tabular RL](/posts/tabular-rl/) series, for example, covers six algorithms in progression. Browse by [category](/categories/) or [tag](/tags/) to find what's relevant to you.
+Related posts are grouped into series. For example, the [Tabular RL](/posts/tabular-rl/) series covers six algorithms, one after another. You can browse by [category](/categories/) or [tag](/tags/) to find the topics you need.
 
-Subscribe via [RSS](/posts/index.xml) to get new posts as they go up.
+To get new posts, subscribe with [RSS](/posts/index.xml).

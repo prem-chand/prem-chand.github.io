@@ -14,23 +14,23 @@ tags:
   - On-Policy
 ---
 
-Monte Carlo methods learn from complete episodes of experience without requiring a model of the environment. On-Policy First-Visit MC Control uses an $\varepsilon$-greedy policy to explore while updating Q-values based on the returns observed from first visits to state-action pairs.
+Monte Carlo methods learn from complete episodes of experience. They do not need a model of the environment. On-Policy First-Visit MC Control explores with an $\varepsilon$-greedy policy. It updates the Q-values from the returns that it observes after the first visit to each state-action pair.
 
 ---
 
 ## The Core Idea
 
-Instead of computing expected values from a known model, Monte Carlo methods **estimate** values by averaging observed returns:
+Monte Carlo methods do not compute expected values from a known model. Instead, they estimate values as the average of observed returns:
 
 $$Q(s,a) \approx \mathbb{E}[G_t | S_t = s, A_t = a]$$
 
-The algorithm:
-1. Generate an episode using the current policy
-2. For each state-action pair visited (first time only), compute the return $G$
-3. Update Q-values by averaging all observed returns
-4. Improve the policy to be $\varepsilon$-greedy with respect to Q
+The algorithm has four steps:
+1. Generate an episode with the current policy.
+2. For each state-action pair in the episode, compute the return $G$ from its first visit only.
+3. Update the Q-values with the average of all observed returns.
+4. Make the policy $\varepsilon$-greedy with respect to Q.
 
-This requires complete episodes—we must reach a terminal state to compute returns.
+This method needs complete episodes. We must reach a terminal state before we can compute the returns.
 
 ---
 
@@ -163,37 +163,37 @@ def mc_control_first_visit(env, num_episodes, gamma=0.99, epsilon=0.1):
 
 ### 1. First-Visit vs Every-Visit
 
-- **First-visit:** Updates Q only on the first occurrence of $(s,a)$ in an episode
-- **Every-visit:** Updates on all occurrences
+- **First-visit:** updates Q only at the first occurrence of $(s,a)$ in an episode.
+- **Every-visit:** updates Q at all occurrences.
 
-Both converge to the true value. First-visit has cleaner theoretical properties (unbiased estimates), while every-visit often has lower variance in practice.
+Both converge to the true value. First-visit has cleaner theoretical properties (unbiased estimates). Every-visit often has lower variance in practice.
 
-### 2. Why $\varepsilon$-greedy?
+### 2. Why $\varepsilon$-greedy
 
-On-policy MC requires continued exploration to ensure all state-action pairs are visited. Without $\varepsilon > 0$, you can get stuck with a suboptimal deterministic policy that never visits some states.
+On-policy MC needs continued exploration so that the agent visits all state-action pairs. Without $\varepsilon > 0$, you can get stuck with a suboptimal deterministic policy that never visits some states.
 
 ### 3. Incremental Mean Update
 
-For memory efficiency, replace the returns list with an incremental update:
+To save memory, replace the returns list with an incremental update:
 
 ```python
 N[s, a] += 1
 Q[s, a] += (1 / N[s, a]) * (G - Q[s, a])
 ```
 
-This avoids storing all returns and computes the running mean online.
+This update does not store all the returns. It computes the running mean online.
 
 ### 4. GLIE Convergence
 
-**Greedy in the Limit with Infinite Exploration (GLIE):** If $\varepsilon$ decays to 0 such that all state-action pairs are visited infinitely often, MC control converges to $Q^*$.
+**Greedy in the limit with infinite exploration (GLIE):** if $\varepsilon$ decays to 0 and the agent still visits all state-action pairs infinitely often, MC control converges to $Q^*$.
 
-A common schedule: $\varepsilon_k = \frac{1}{k}$ where $k$ is the episode number.
+A common schedule is $\varepsilon_k = \frac{1}{k}$, where $k$ is the episode number.
 
 ### 5. No Bootstrapping
 
-Unlike TD methods, MC waits for the full episode return. This means:
-- **High variance** (returns depend on many random actions)
-- **Zero bias** (uses true returns, not estimates)
+MC waits for the full episode return. TD methods do not. This has two effects:
+- **High variance:** the returns depend on many random actions.
+- **Zero bias:** MC uses true returns, not estimates.
 
 ---
 
@@ -218,12 +218,12 @@ Unlike TD methods, MC waits for the full episode return. This means:
 - Works well when episodes are short
 
 **Limitations:**
-- Only works for episodic tasks
-- High variance requires many episodes
-- Must wait until episode end to learn
+- Works only for episodic tasks
+- High variance means that it needs many episodes
+- Must wait until the end of the episode to learn
 
-**Best for:** Episodic tasks where you can afford to wait for complete trajectories, or when bootstrapping introduces too much bias (e.g., partially observable environments).
+**Best for:** Episodic tasks where you can wait for complete trajectories, or tasks where bootstrapping adds too much bias (for example, partially observable environments).
 
 ---
 
-*Next: [SARSA](../sarsa) — combine the best of MC and DP with temporal difference learning.*
+*Next: [SARSA](../sarsa), which combines the strengths of MC and DP with temporal difference learning.*

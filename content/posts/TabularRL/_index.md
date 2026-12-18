@@ -17,9 +17,9 @@ tags:
   - Machine Learning
 ---
 
-Tabular Reinforcement Learning represents the foundation of modern RL algorithms. These methods work with finite state and action spaces, storing value estimates in tables (hence "tabular"). Understanding these algorithms is essential before diving into function approximation and deep RL.
+Tabular reinforcement learning is the foundation of modern RL algorithms. These methods work with finite state and action spaces. They store value estimates in tables, which is why they are called "tabular". You must understand these algorithms before you move on to function approximation and deep RL.
 
-This series covers six fundamental algorithms, progressing from model-based to model-free approaches.
+This series covers six fundamental algorithms. It starts with model-based methods and then moves to model-free methods.
 
 ---
 
@@ -50,11 +50,11 @@ This series covers six fundamental algorithms, progressing from model-based to m
 
 ## Dynamic Programming Methods
 
-These methods require complete knowledge of the environment dynamics (transition probabilities and rewards). They solve the Bellman equations exactly.
+These methods need complete knowledge of the environment dynamics: the transition probabilities and the rewards. They solve the Bellman equations exactly.
 
 ### [Value Iteration](value-iteration)
 
-**The Idea:** Iteratively apply the Bellman optimality operator until the value function converges, then extract the optimal policy.
+**Idea:** Apply the Bellman optimality operator again and again until the value function converges. Then extract the optimal policy.
 
 | Aspect | Details |
 |--------|---------|
@@ -63,13 +63,13 @@ These methods require complete knowledge of the environment dynamics (transition
 | Complexity | $O(\|S\|^2\|A\|)$ per iteration |
 | Convergence | Guaranteed (contraction mapping) |
 
-**When to use:** When you have the full MDP model and can afford to iterate over all states.
+**When to use:** You have the full MDP model, and you can afford to iterate over all states.
 
 ---
 
 ### [Policy Iteration](policy-iteration)
 
-**The Idea:** Alternate between (1) evaluating the current policy and (2) improving it greedily. Converges to optimality in finite steps.
+**Idea:** Alternate between two steps: (1) evaluate the current policy, and (2) improve it greedily. The algorithm converges to the optimal policy in a finite number of steps.
 
 | Aspect | Details |
 |--------|---------|
@@ -78,17 +78,17 @@ These methods require complete knowledge of the environment dynamics (transition
 | Complexity | Higher per iteration, but fewer iterations |
 | Convergence | Guaranteed in at most $\|A\|^{\|S\|}$ iterations |
 
-**When to use:** When you need exact policy evaluation or have a small state space.
+**When to use:** You need exact policy evaluation, or the state space is small.
 
 ---
 
 ## Monte Carlo Methods
 
-Monte Carlo methods learn from complete episodes of experience. No model required—just sample trajectories.
+Monte Carlo methods learn from complete episodes of experience. They need no model, only sampled trajectories.
 
 ### [On-Policy First-Visit Monte Carlo Control](on-policy-monte-carlo-control)
 
-**The Idea:** Run episodes using an $\varepsilon$-greedy policy, compute returns, and update Q-values based on first visits to state-action pairs.
+**Idea:** Run episodes with an $\varepsilon$-greedy policy and compute the returns. Update the Q-values from the first visit to each state-action pair.
 
 | Aspect | Details |
 |--------|---------|
@@ -97,17 +97,17 @@ Monte Carlo methods learn from complete episodes of experience. No model require
 | Bias | None (uses true returns) |
 | Variance | High |
 
-**When to use:** Episodic tasks where you can wait for complete trajectories. Good for problems where bootstrapping introduces too much bias.
+**When to use:** Episodic tasks where you can wait for complete trajectories. It is also a good choice when bootstrapping adds too much bias.
 
 ---
 
 ## Temporal Difference Methods
 
-TD methods combine the best of DP and MC: they learn from experience (like MC) but update estimates based on other estimates (bootstrapping, like DP).
+TD methods combine the strengths of DP and MC. Like MC, they learn from experience. Like DP, they update estimates from other estimates (bootstrapping).
 
 ### [SARSA](sarsa)
 
-**The Idea:** Update Q-values using the TD error with the *actual* next action taken by the policy.
+**Idea:** Update the Q-values with the TD error. The TD target uses the next action that the policy actually takes.
 
 $$Q(s,a) \leftarrow Q(s,a) + \alpha \left[ r + \gamma Q(s',a') - Q(s,a) \right]$$
 
@@ -118,13 +118,13 @@ $$Q(s,a) \leftarrow Q(s,a) + \alpha \left[ r + \gamma Q(s',a') - Q(s,a) \right]$
 | Learns | $Q^{\pi_\varepsilon}$ (policy being followed) |
 | Name | State-Action-Reward-State-Action |
 
-**When to use:** When you want the learned policy to account for exploration. Safer in environments with cliffs or penalties.
+**When to use:** You want the learned policy to account for exploration. SARSA is safer in environments with cliffs or penalties.
 
 ---
 
 ### [Q-Learning](q-learning)
 
-**The Idea:** Update Q-values using the maximum over next actions, regardless of the action actually taken.
+**Idea:** Update the Q-values with the maximum over the next actions, whatever action the agent actually takes.
 
 $$Q(s,a) \leftarrow Q(s,a) + \alpha \left[ r + \gamma \max_{a'} Q(s',a') - Q(s,a) \right]$$
 
@@ -135,13 +135,13 @@ $$Q(s,a) \leftarrow Q(s,a) + \alpha \left[ r + \gamma \max_{a'} Q(s',a') - Q(s,a
 | Learns | $Q^*$ (optimal policy directly) |
 | Issue | Maximization bias |
 
-**When to use:** When you want to learn the optimal policy while exploring with a different behavior policy.
+**When to use:** You want to learn the optimal policy while you explore with a different behavior policy.
 
 ---
 
 ### [Double Q-Learning](double-q-learning)
 
-**The Idea:** Use two Q-tables to decouple action selection from evaluation, eliminating maximization bias.
+**Idea:** Use two Q-tables to separate action selection from action evaluation. This removes the maximization bias.
 
 $$Q_1(s,a) \leftarrow Q_1(s,a) + \alpha \left[ r + \gamma Q_2(s', \arg\max_{a'} Q_1(s',a')) - Q_1(s,a) \right]$$
 
@@ -152,7 +152,7 @@ $$Q_1(s,a) \leftarrow Q_1(s,a) + \alpha \left[ r + \gamma Q_2(s', \arg\max_{a'} 
 | Learns | $Q^*$ (with reduced bias) |
 | Advantage | Unbiased value estimates |
 
-**When to use:** When Q-learning overestimates values (common in stochastic environments).
+**When to use:** Q-learning overestimates values. This is common in stochastic environments.
 
 ---
 
@@ -171,32 +171,32 @@ $$Q_1(s,a) \leftarrow Q_1(s,a) + \alpha \left[ r + \gamma Q_2(s', \arg\max_{a'} 
 
 ## Learning Path
 
-I recommend studying these algorithms in order:
+I recommend that you study these algorithms in this order:
 
-1. **Value Iteration** — Understand the Bellman optimality equation
-2. **Policy Iteration** — See how evaluation and improvement interact
-3. **Monte Carlo Control** — Transition to model-free learning
-4. **SARSA** — Learn bootstrapping and TD errors
-5. **Q-Learning** — Understand off-policy learning
-6. **Double Q-Learning** — Appreciate the subtleties of maximization bias
+1. **Value Iteration:** learn the Bellman optimality equation.
+2. **Policy Iteration:** see how evaluation and improvement work together.
+3. **Monte Carlo Control:** move to model-free learning.
+4. **SARSA:** learn bootstrapping and TD errors.
+5. **Q-Learning:** learn off-policy learning.
+6. **Double Q-Learning:** learn the details of maximization bias.
 
 Each article includes:
-- Intuitive explanation of the core idea
+- An intuitive explanation of the core idea
 - Formal pseudocode
-- Python implementation
-- Key theoretical insights
-- Comparison with related methods
+- A Python implementation
+- Key theoretical points
+- A comparison with related methods
 
 ---
 
 ## Prerequisites
 
-To get the most from this series, you should be comfortable with:
+Before you start this series, you should know these topics:
 
-- **Markov Decision Processes (MDPs):** States, actions, transitions, rewards
-- **Bellman Equations:** Value functions, optimality conditions
-- **Basic Probability:** Expected values, sampling
+- **Markov decision processes (MDPs):** states, actions, transitions, rewards
+- **Bellman equations:** value functions, optimality conditions
+- **Basic probability:** expected values, sampling
 
 ---
 
-*This series covers tabular methods. For function approximation and deep RL, see the [Deep RL](/posts/DeepRL/) series.*
+*This series covers tabular methods. For function approximation and deep RL, read the [Deep RL](/posts/DeepRL/) series.*

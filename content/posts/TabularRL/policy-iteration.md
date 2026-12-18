@@ -14,19 +14,24 @@ tags:
   - Policy Improvement
 ---
 
-Policy Iteration is a dynamic programming algorithm that alternates between two phases: **policy evaluation** (computing the value function for the current policy) and **policy improvement** (making the policy greedy with respect to the value function). This process converges to the optimal policy in a finite number of steps.
+Policy Iteration is a dynamic programming algorithm that alternates between two phases:
+
+- **Policy evaluation:** compute the value function of the current policy.
+- **Policy improvement:** make the policy greedy with respect to that value function.
+
+This process converges to the optimal policy in a finite number of steps.
 
 ---
 
 ## The Core Idea
 
-Instead of finding $V^*$ directly, Policy Iteration works with policies:
+Policy Iteration does not find $V^*$ directly. It works with policies:
 
-1. **Evaluate:** Given policy $\pi$, compute $V^\pi$ (what values do we get following $\pi$?)
-2. **Improve:** Create a better policy $\pi'$ by acting greedily with respect to $V^\pi$
-3. **Repeat:** Until the policy stops changing
+1. **Evaluate:** For a given policy $\pi$, compute $V^\pi$, the values that we get when we follow $\pi$.
+2. **Improve:** Make a better policy $\pi'$ that acts greedily with respect to $V^\pi$.
+3. **Repeat:** Continue until the policy stops changing.
 
-The **Policy Improvement Theorem** guarantees that each greedy improvement produces a policy at least as good as the previous one. Since there are finitely many deterministic policies, we must eventually reach the optimum.
+The policy improvement theorem guarantees that each greedy improvement gives a policy that is at least as good as the previous one. The number of deterministic policies is finite, so the algorithm must eventually reach the optimum.
 
 ---
 
@@ -147,23 +152,23 @@ def policy_iteration(P, R, gamma, theta=1e-6):
 
 ### 1. Policy Evaluation
 
-Solves the linear system $V^\pi = \mathcal{T}^\pi V^\pi$ iteratively. Alternatively, solve directly via matrix inversion:
+Policy evaluation solves the linear system $V^\pi = \mathcal{T}^\pi V^\pi$ iteratively. You can also solve it directly with matrix inversion:
 
 $$V^\pi = (I - \gamma P^\pi)^{-1} R^\pi$$
 
-This is $O(|S|^3)$ but exact in one step.
+This costs $O(|S|^3)$, but it gives the exact answer in one step.
 
 ### 2. Policy Improvement Theorem
 
-If $Q^\pi(s, \pi'(s)) \geq V^\pi(s)$ for all $s$, then $V^{\pi'} \geq V^\pi$. Greedy improvement satisfies this with equality only at optimality.
+If $Q^\pi(s, \pi'(s)) \geq V^\pi(s)$ for all $s$, then $V^{\pi'} \geq V^\pi$. Greedy improvement satisfies this condition, with equality only at the optimum.
 
 ### 3. Convergence
 
-Guaranteed in at most $|A|^{|S|}$ iterations (finite policy space), but typically converges in very few iterations—often surprisingly fast.
+Convergence is guaranteed in at most $|A|^{|S|}$ iterations, because the policy space is finite. In practice, the algorithm usually converges in very few iterations.
 
 ### 4. Stochastic Policy Evaluation
 
-For stochastic policies $\pi(a|s)$, the evaluation step becomes:
+For a stochastic policy $\pi(a|s)$, the evaluation step becomes:
 
 ```
 V(s) ← Σ_a π(a|s) · Σ_{s'} P(s'|s,a) · (R(s,a,s') + γ·V(s'))
@@ -183,12 +188,12 @@ V(s) ← Σ_a π(a|s) · Σ_{s'} P(s'|s,a) · (R(s,a,s') + γ·V(s'))
 
 ## Generalized Policy Iteration
 
-Value Iteration and Policy Iteration are two extremes of a spectrum:
+Value Iteration and Policy Iteration are the two ends of a spectrum:
 
-- **Policy Iteration:** Full evaluation before each improvement
-- **Value Iteration:** Single backup (zero-step evaluation) before improvement
+- **Policy Iteration:** full evaluation before each improvement
+- **Value Iteration:** a single backup (zero-step evaluation) before each improvement
 
-Any interleaving of partial evaluation and improvement converges—this is called **Generalized Policy Iteration (GPI)**. Most practical RL algorithms (including TD methods) can be viewed through the GPI lens.
+Any interleaving of partial evaluation and improvement converges. This is called **generalized policy iteration (GPI)**. You can view most practical RL algorithms, TD methods included, as forms of GPI.
 
 ---
 
@@ -197,14 +202,14 @@ Any interleaving of partial evaluation and improvement converges—this is calle
 **Strengths:**
 - Often converges in fewer iterations than Value Iteration
 - Can use matrix methods for exact policy evaluation
-- Clear separation of evaluation and improvement
+- Keeps evaluation and improvement clearly separate
 
 **Limitations:**
 - Each iteration is more expensive (full policy evaluation)
-- Requires complete model (P and R)
+- Requires a complete model (P and R)
 
-**Best for:** Problems with small state spaces where you want exact policy evaluation, or when the number of iterations is the bottleneck.
+**Best for:** Problems with small state spaces where you want exact policy evaluation, or problems where the number of iterations is the bottleneck.
 
 ---
 
-*Next: [Monte Carlo Control](../on-policy-monte-carlo-control) — move to model-free learning from experience.*
+*Next: [Monte Carlo Control](../on-policy-monte-carlo-control), where we move to model-free learning from experience.*

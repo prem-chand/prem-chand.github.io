@@ -14,21 +14,21 @@ tags:
   - Bellman Equation
 ---
 
-Value Iteration is a dynamic programming algorithm that computes the optimal value function by iteratively applying the Bellman optimality operator. Once converged, the optimal policy can be extracted directly from the value function.
+Value Iteration is a dynamic programming algorithm. It computes the optimal value function by applying the Bellman optimality operator again and again. When the value function converges, you can extract the optimal policy directly from it.
 
 ---
 
 ## The Core Idea
 
-The Bellman optimality equation tells us that the optimal value of a state equals the maximum expected return achievable from that state:
+The Bellman optimality equation states that the optimal value of a state is the maximum expected return that the agent can get from that state:
 
 $$V^*(s) = \max_a \sum_{s'} P(s'|s,a) \left[ R(s,a,s') + \gamma V^*(s') \right]$$
 
-Value Iteration turns this equation into an iterative update. Starting from arbitrary values, we repeatedly apply the Bellman backup until convergence:
+Value Iteration turns this equation into an iterative update. We start from arbitrary values and apply the Bellman backup until the values converge:
 
 $$V_{k+1}(s) \leftarrow \max_a \sum_{s'} P(s'|s,a) \left[ R(s,a,s') + \gamma V_k(s') \right]$$
 
-The key insight: this operator is a **contraction mapping** with factor $\gamma$, guaranteeing convergence to $V^*$.
+This operator is a **contraction mapping** with factor $\gamma$. This property guarantees convergence to $V^*$.
 
 ---
 
@@ -124,11 +124,11 @@ def value_iteration(P, R, gamma, theta=1e-6):
 
 ### 1. Bellman Optimality Backup
 
-The core update applies the Bellman optimality operator $\mathcal{T}^*$, which contracts toward $V^*$ under the supremum norm with rate $\gamma$.
+The core update applies the Bellman optimality operator $\mathcal{T}^*$. Under the supremum norm, this operator contracts toward $V^*$ with rate $\gamma$.
 
 ### 2. Convergence Guarantee
 
-Since $\mathcal{T}^*$ is a $\gamma$-contraction, convergence is guaranteed. The error bound after $k$ iterations:
+$\mathcal{T}^*$ is a $\gamma$-contraction, so convergence is guaranteed. After $k$ iterations, the error bound is:
 
 $$\|V_k - V^*\|_\infty \leq \gamma^k \|V_0 - V^*\|_\infty$$
 
@@ -139,7 +139,7 @@ $$\|V_k - V^*\|_\infty \leq \gamma^k \|V_0 - V^*\|_\infty$$
 
 ### 4. In-Place vs Synchronous Updates
 
-The pseudocode uses **synchronous updates** (all states updated before using new values). **In-place updates** (Gauss-Seidel style) often converge faster in practice and are equally valid since the contraction property still holds.
+The pseudocode uses synchronous updates: it updates all states before it uses the new values. In-place updates (Gauss-Seidel style) often converge faster in practice. They are equally valid, because the contraction property still holds.
 
 ---
 
@@ -151,7 +151,7 @@ The pseudocode uses **synchronous updates** (all states updated before using new
 - Guaranteed convergence
 
 **Limitations:**
-- Requires complete model (P and R)
+- Requires a complete model (P and R)
 - Must iterate over all states each sweep
 - Computationally expensive for large state spaces
 
@@ -159,4 +159,4 @@ The pseudocode uses **synchronous updates** (all states updated before using new
 
 ---
 
-*Next: [Policy Iteration](../policy-iteration) — an alternative DP method that often converges in fewer iterations.*
+*Next: [Policy Iteration](../policy-iteration), an alternative DP method that often converges in fewer iterations.*

@@ -1,6 +1,6 @@
 ---
 title: "Deep Learning Optimizers Explained: SGD vs Adam vs AdamW"
-description: "A practical, intuition-first guide to deep learning optimizers—SGD, Adam, and AdamW—with comparisons and a decision flowchart."
+description: "A practical, intuition-first guide to deep learning optimizers (SGD, Adam and AdamW), with comparisons and a decision flowchart."
 date: 2025-01-18
 categories:
   - Deep Learning
@@ -15,15 +15,15 @@ tags:
 draft: false
 ---
 
-Optimization algorithms are the engines of deep learning. Their job is simple in principle but tricky in practice: minimize a loss function **L(θ)** by updating parameters **θ** efficiently.
+Optimization algorithms drive deep learning. Their job is simple in principle but difficult in practice: minimize a loss function L(θ) by updating the parameters θ efficiently.
 
-The optimizer you choose strongly influences **convergence speed, training stability, and final generalization**.
+Your choice of optimizer has a strong effect on convergence speed, training stability and final generalization.
 
 ---
 
 ## 1. Stochastic Gradient Descent (SGD)
 
-Stochastic Gradient Descent updates parameters using a single sample or a mini-batch rather than the full dataset.
+Stochastic gradient descent updates the parameters with a single sample or a mini-batch, not the full dataset.
 
 ### Update Rule
 
@@ -34,10 +34,10 @@ $$\theta_{t+1} = \theta_t - \eta \nabla L(\theta_t)$$
 
 ### Intuition
 
-Imagine walking down a foggy mountain using only the local slope beneath your feet. Each step is cheap, noisy, and imperfect—but over time, you trend downward.
+Imagine that you walk down a mountain in fog. You can only feel the slope under your feet. Each step is cheap, noisy and imperfect, but over time you move downward.
 
 **Pros**
-- Extremely simple and memory efficient  
+- Very simple and memory efficient  
 - Gradient noise can help escape shallow local minima  
 
 **Cons**
@@ -46,22 +46,22 @@ Imagine walking down a foggy mountain using only the local slope beneath your fe
 
 ---
 
-## 2. Momentum & AdaGrad
+## 2. Momentum and AdaGrad
 
-Before jumping to modern optimizers, two key ideas reshaped SGD: **inertia** and **adaptive learning rates**.
+Before the modern optimizers, two ideas changed SGD: inertia and adaptive learning rates.
 
 ### Momentum: Adding Inertia
 
-Momentum accelerates SGD by accumulating velocity in directions of consistent descent.
+Momentum accelerates SGD. It accumulates velocity in directions where the descent is consistent.
 
 $$v_t = \beta v_{t-1} + \eta \nabla L(\theta_t)$$
 $$\theta_{t+1} = \theta_t - v_t$$
 
-🔑 **Key idea:** Momentum damps oscillations and builds speed along stable descent directions, much like a heavy ball rolling downhill.
+Momentum damps oscillations and builds speed along stable descent directions, like a heavy ball that rolls downhill.
 
 ### AdaGrad: Per-Parameter Learning Rates
 
-AdaGrad adapts the learning rate for each parameter based on the history of squared gradients.
+AdaGrad adapts the learning rate of each parameter from the history of its squared gradients.
 
 $$G_t = G_{t-1} + (\nabla L(\theta_t))^2$$
 $$\theta_{t+1} = \theta_t - \frac{\eta}{\sqrt{G_t + \epsilon}} \cdot \nabla L(\theta_t)$$
@@ -71,13 +71,13 @@ $$\theta_{t+1} = \theta_t - \frac{\eta}{\sqrt{G_t + \epsilon}} \cdot \nabla L(\t
 - NLP and recommender systems  
 
 **Limitation**
-- Learning rates shrink monotonically and can become too small to make progress
+- The learning rates shrink monotonically and can become too small to make progress
 
 ---
 
 ## 3. RMSProp
 
-RMSProp fixes AdaGrad's overly aggressive decay by using an exponentially weighted moving average of squared gradients.
+AdaGrad's learning rates decay too quickly. RMSProp fixes this with an exponentially weighted moving average of the squared gradients.
 
 $$s_t = \beta s_{t-1} + (1 - \beta)(\nabla L(\theta_t))^2$$
 $$\theta_{t+1} = \theta_t - \frac{\eta}{\sqrt{s_t + \epsilon}} \cdot \nabla L(\theta_t)$$
@@ -91,7 +91,7 @@ $$\theta_{t+1} = \theta_t - \frac{\eta}{\sqrt{s_t + \epsilon}} \cdot \nabla L(\t
 
 ## 4. Adam (Adaptive Moment Estimation)
 
-Adam combines the best ideas of **Momentum** and **RMSProp** by tracking both first and second moments of the gradients.
+Adam combines the best ideas of momentum and RMSProp. It tracks the first and second moments of the gradients.
 
 $$m_t = \beta_1 m_{t-1} + (1 - \beta_1)\nabla L(\theta_t)$$
 $$v_t = \beta_2 v_{t-1} + (1 - \beta_2)(\nabla L(\theta_t))^2$$
@@ -104,17 +104,17 @@ Update rule:
 
 $$\theta_{t+1} = \theta_t - \eta \cdot \frac{\hat{m}_t}{\sqrt{\hat{v}_t} + \epsilon}$$
 
-⚠️ **Practical note:** Adam converges quickly and is easy to tune, but it can sometimes lead to worse generalization compared to SGD-based methods.
+**Practical note:** Adam converges quickly and is easy to tune. But it can generalize worse than SGD-based methods.
 
 ---
 
 ## 5. AdamW: Decoupled Weight Decay
 
-AdamW fixes a subtle but important issue in Adam: weight decay should not be mixed with adaptive gradient scaling.
+AdamW fixes a subtle but important problem in Adam: weight decay must not be mixed with adaptive gradient scaling.
 
 $$\theta_{t+1} = \theta_t - \eta \cdot \frac{\hat{m}_t}{\sqrt{\hat{v}_t} + \epsilon} - \eta \lambda \theta_t$$
 
-By decoupling weight decay from the gradient update, AdamW provides more predictable regularization.
+AdamW decouples weight decay from the gradient update. This gives more predictable regularization.
 
 **Best suited for**
 - Transformers and LLMs  
@@ -123,17 +123,17 @@ By decoupling weight decay from the gradient update, AdamW provides more predict
 
 ---
 
-## Optimizer Comparison (High-Level Insight)
+## Optimizer Comparison
 
-Adam and AdamW typically converge the fastest and most smoothly.
+Adam and AdamW usually converge the fastest and the most smoothly.
 
-SGD with momentum converges more slowly but often reaches solutions that generalize better.
+SGD with momentum converges more slowly, but it often finds solutions that generalize better.
 
-Vanilla SGD exhibits high variance early in training and usually benefits from momentum or scheduling.
+Vanilla SGD has high variance early in training. Momentum or a learning-rate schedule usually helps it.
 
 ---
 
-## Choosing the Right Optimizer
+## How to Choose an Optimizer
 
 {{< mermaid >}}
 flowchart TD
@@ -150,25 +150,25 @@ flowchart TD
 
 ---
 
-## Quick Optimizer Cheat Sheet
+## Cheat Sheet
 
-- **AdamW** → Transformers, LLMs, ViTs
-- **Adam** → Rapid prototyping and baseline training
-- **SGD + Momentum** → Strongest generalization
-- **RMSProp** → Reinforcement learning
-- **AdaGrad** → Sparse or high-dimensional data
+- **AdamW**: Transformers, LLMs, ViTs
+- **Adam**: Rapid prototyping and baseline training
+- **SGD + Momentum**: Strongest generalization
+- **RMSProp**: Reinforcement learning
+- **AdaGrad**: Sparse or high-dimensional data
 
 ---
 
 ## Final Thoughts
 
-Optimization is not just about speed. It shapes **training stability, robustness to noise, and how well a model generalizes**.
+Optimization is not only about speed. It also shapes training stability, robustness to noise and how well a model generalizes.
 
-A practical workflow that works surprisingly often:
+A practical workflow that often works:
 
-1. Start with **AdamW**
-2. Tune learning rate and weight decay
-3. Switch to **SGD + Momentum** for final training if generalization matters most
+1. Start with AdamW.
+2. Tune the learning rate and weight decay.
+3. If generalization matters most, switch to SGD + Momentum for final training.
 
-The optimizer is not just a tool—it's a bias you impose on learning.
+The optimizer is not only a tool. It is a bias that you put on learning.
 

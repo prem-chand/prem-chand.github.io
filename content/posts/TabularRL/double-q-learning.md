@@ -15,34 +15,34 @@ tags:
   - Model-Free
 ---
 
-Double Q-Learning addresses a fundamental problem in Q-Learning: **maximization bias**. By using two Q-tables to decouple action selection from evaluation, it produces more accurate value estimates and more stable learning.
+Double Q-Learning addresses a fundamental problem in Q-Learning: maximization bias. It uses two Q-tables to decouple action selection from action evaluation. The result is more accurate value estimates and more stable learning.
 
 ---
 
-## The Maximization Bias Problem
+## Maximization Bias Problem
 
-Standard Q-Learning uses the same Q-values to both select and evaluate actions:
+Standard Q-Learning uses the same Q-values to select actions and to evaluate them:
 
 $$Q(s,a) \leftarrow Q(s,a) + \alpha \left[ r + \gamma \max_{a'} Q(s',a') - Q(s,a) \right]$$
 
-The problem: $\max_{a'} Q(s',a')$ **overestimates** the true value because noise in our estimates is asymmetric:
+The problem is that $\max_{a'} Q(s',a')$ overestimates the true value, because noise in our estimates is asymmetric:
 
 $$\mathbb{E}[\max_a Q(s,a)] \geq \max_a \mathbb{E}[Q(s,a)]$$
 
-Consider an example: if Q-values for three actions are estimated as [5, 5, 5] when the true values are [5, 5, 5], but noise makes our estimates [4.8, 5.5, 4.7], we select action 2 with estimated value 5.5 when the true value is only 5. This **positive bias** accumulates through bootstrapping.
+An example: three actions have true values [5, 5, 5]. Noise makes our estimates [4.8, 5.5, 4.7]. We select action 2, with an estimated value of 5.5, but its true value is only 5. This positive bias accumulates through bootstrapping.
 
 ---
 
-## The Double Q-Learning Solution
+## Double Q-Learning Solution
 
-The key insight: use two independent Q-functions to **separate selection from evaluation**:
+The main idea is to use two independent Q-functions, one to select and one to evaluate:
 
-1. $Q_1$ **selects** the best action: $a^* = \arg\max_{a'} Q_1(s', a')$
-2. $Q_2$ **evaluates** that action: $Q_2(s', a^*)$
+1. $Q_1$ selects the best action: $a^* = \arg\max_{a'} Q_1(s', a')$
+2. $Q_2$ evaluates that action: $Q_2(s', a^*)$
 
-Since $Q_1$ and $Q_2$ have independent noise, the bias is eliminated (or even slightly reversed toward underestimation).
+Because $Q_1$ and $Q_2$ have independent noise, the bias is eliminated. It can even change slightly toward underestimation.
 
-The update alternates randomly between updating $Q_1$ or $Q_2$:
+At each step, the algorithm picks $Q_1$ or $Q_2$ at random and updates it. The update for $Q_1$ is:
 
 $$Q_1(s,a) \leftarrow Q_1(s,a) + \alpha \left[ r + \gamma Q_2(s', \arg\max_{a'} Q_1(s', a')) - Q_1(s,a) \right]$$
 
@@ -168,7 +168,7 @@ def double_q_learning(env, num_episodes, gamma=0.99, alpha=0.1, epsilon=0.1):
 
 ### 1. Decoupling Selection and Evaluation
 
-The core insight: by using independent estimators for selection and evaluation, we break the correlation that causes systematic overestimation.
+Independent estimators for selection and evaluation break the correlation that causes systematic overestimation.
 
 | Step | Q-Learning | Double Q-Learning |
 |------|------------|-------------------|
@@ -186,35 +186,35 @@ The core insight: by using independent estimators for selection and evaluation, 
 
 ### 3. Action Selection for Behavior
 
-The behavior policy typically uses the **sum or average** of both Q-tables:
+The behavior policy usually uses the sum or the average of the two Q-tables:
 
 ```python
 combined_q = Q1[state] + Q2[state]
 action = epsilon_greedy(combined_q, epsilon)
 ```
 
-This provides better exploration than using either table alone.
+This gives better exploration than either table alone.
 
-### 4. Terminal State Handling
+### 4. Terminal States
 
-When $s'$ is terminal, the target is just $r$ (no bootstrap term needed).
+When $s'$ is terminal, the target is only $r$. There is no bootstrap term.
 
-### 5. Why Two Tables?
+### 5. Why Two Tables
 
-You might wonder: why not just use two separate experiences to estimate one table? The key is that the **same** transition $(s, a, r, s')$ is used, but the selection and evaluation are decoupled. This is more sample-efficient than collecting twice as much data.
+Another option is to use two separate experiences to estimate one table. Double Q-Learning does not do this. It uses the same transition $(s, a, r, s')$, but it decouples selection from evaluation. This is more sample-efficient than collecting twice as much data.
 
 ---
 
 ## When Maximization Bias Matters
 
-Maximization bias is most problematic when:
+Maximization bias is the largest problem in these cases:
 
-1. **High stochasticity:** More noise in estimates means larger bias
-2. **Many actions:** More actions means more opportunities for one to be overestimated
-3. **Early learning:** Estimates are noisier, bias is worse
-4. **Deep networks:** Bias compounds through bootstrapping chains
+1. **High stochasticity:** More noise in the estimates gives a larger bias.
+2. **Many actions:** More actions give more chances for one to be overestimated.
+3. **Early learning:** The estimates are noisier, so the bias is worse.
+4. **Deep networks:** The bias compounds through chains of bootstrapping.
 
-This is why Double DQN (the deep RL extension) is often preferred over vanilla DQN.
+For this reason, people often prefer Double DQN (the deep RL extension) to vanilla DQN.
 
 ---
 
@@ -226,22 +226,22 @@ This is why Double DQN (the deep RL extension) is often preferred over vanilla D
 - Better long-term convergence
 
 **Limitations:**
-- Doubles memory requirements (2 Q-tables)
-- Slightly slower per-update computation
-- May underestimate slightly (usually not a problem)
+- Doubles the memory requirement (2 Q-tables)
+- Slightly slower computation per update
+- Can underestimate slightly (usually not a problem)
 
-**Best for:** Stochastic environments, problems with many actions, or when you observe Q-Learning's estimates diverging or oscillating.
+**Best for:** Stochastic environments, problems with many actions, or cases where Q-Learning's estimates diverge or oscillate.
 
 ---
 
 ## Connection to Deep RL
 
-Double Q-Learning directly inspired **Double DQN** (van Hasselt et al., 2016):
+Double Q-Learning directly inspired Double DQN (van Hasselt et al., 2016):
 
-- **DQN:** Uses target network for stability
-- **Double DQN:** Uses online network to select, target network to evaluate
+- **DQN:** Uses a target network for stability.
+- **Double DQN:** Uses the online network to select and the target network to evaluate.
 
-The same principle—decouple selection from evaluation—eliminates the overestimation that plagues vanilla DQN.
+The same principle, decoupling selection from evaluation, eliminates the overestimation in vanilla DQN.
 
 ---
 

@@ -3,7 +3,7 @@ languageCode = "en-us"
 title = "Prem Chand"
 
 [params]
-description = "Robotics AI Engineer specializing in reinforcement learning, sim-to-real transfer, and legged locomotion"
+description = "Controls Team Lead at Strider Robotics: reinforcement learning locomotion, sim-to-real transfer and legged robot deployment"
 author = "Prem Chand"
 email = "premc946@gmail.com"
 github = "prem-chand"
@@ -12,8 +12,8 @@ linkedin = "premchand17"
 role = "Controls Team Lead"
 company = "Strider Robotics"
 location = "Bengaluru, India"
-headline = "Learning-Based Control for Legged Robots"
-topics = ["Reinforcement Learning", "PPO", "Sim-to-Real Transfer", "Actuator System Identification", "Legged Locomotion", "Model Predictive Control", "Optimization"]
+headline = "RL Locomotion, from Simulation to Hardware"
+topics = ["Reinforcement Learning", "PPO", "Isaac Lab", "Sim-to-Real Transfer", "Actuator System Identification", "Perceptive Locomotion", "World Models"]
 
 [markup]
   [markup.goldmark]
@@ -49,9 +49,9 @@ name = "home"
 url = "/"
 weight = 1
 [[menu.main]]
-identifier = "research"
-name = "research"
-url = "/research/"
+identifier = "work"
+name = "work"
+url = "/work/"
 weight = 2
 [[menu.main]]
 identifier = "posts"

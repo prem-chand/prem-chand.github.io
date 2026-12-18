@@ -2,23 +2,23 @@
 <p class="kicker">{{ .Site.Params.role }} · {{ .Site.Params.company }}</p>
 <h1>{{ .Site.Params.headline }}</h1>
 <p class="lede">
-  Based in {{ .Site.Params.location }}.
-  I train reinforcement learning policies that make legged robots walk, then do the unglamorous work of making them survive contact with reality.
+  I lead the controls team at {{ .Site.Params.company }} in {{ .Site.Params.location }}.
+  We train reinforcement learning policies in simulation and deploy them on legged robots, including mule2, mule3 and R1.
 </p>
 <ul class="topics" aria-label="Topics">{{ range .Site.Params.topics }}<li>{{ . }}</li>{{ end }}</ul>
 <p class="actions">
-  <a href="{{ "/research/" | relURL }}" class="btn btn-primary">view research</a>
+  <a href="{{ "/work/" | relURL }}" class="btn btn-primary">see my work</a>
   <a href="{{ "/posts/" | relURL }}" class="btn">read writing</a>
   <a href="{{ "/about/" | relURL }}" class="btn">about me</a>
   <a href="{{ "/contact/" | relURL }}" class="btn">contact</a>
 </p>
 
-<section aria-labelledby="pubs">
-  <h2 id="pubs">Selected Publications</h2>
+<section aria-labelledby="current">
+  <h2 id="current">Current Work</h2>
   <div class="entries">
-    {{ range where site.Data.publications "selected" true }}{{ partial "publication.html" . }}{{ end }}
+    {{ range first 4 site.Data.work }}{{ partial "work-item.html" . }}{{ end }}
   </div>
-  <p class="more"><a href="{{ "/research/" | relURL }}">all research →</a></p>
+  <p class="more"><a href="{{ "/work/" | relURL }}">all work, projects and publications →</a></p>
 </section>
 
 {{ $posts := where .Site.RegularPages "Section" "posts" }}

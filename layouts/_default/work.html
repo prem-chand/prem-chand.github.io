@@ -1,0 +1,26 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ with .Content }}<div class="lede">{{ . }}</div>{{ end }}
+
+<section aria-labelledby="current">
+  <h2 id="current">At Strider Robotics</h2>
+  <div class="entries">
+    {{ range site.Data.work }}{{ partial "work-item.html" . }}{{ end }}
+  </div>
+</section>
+
+<section aria-labelledby="projects">
+  <h2 id="projects">Projects</h2>
+  <div class="entries">
+    {{ range site.Data.projects }}{{ partial "work-item.html" . }}{{ end }}
+  </div>
+</section>
+
+<section aria-labelledby="publications">
+  <h2 id="publications">Publications</h2>
+  <p class="entry-body">{{ .Params.publications_note }}</p>
+  <div class="entries">
+    {{ range site.Data.publications }}{{ partial "publication.html" . }}{{ end }}
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,58 @@
+# Current work on the work page and the home page.
+# Every line must be true and public. Sources: master-resume repo (cv-europe/facts.js)
+# and what Prem has confirmed. Do not add team or fleet sizes without his say.
+- key: rl_locomotion
+  label: "max_θ E[ Σ γᵗ r(s_t, a_t) ]"
+  title: "RL Locomotion on Hardware"
+  summary: >-
+    I train PPO locomotion policies in GPU-parallel Isaac Lab simulation with procedural
+    terrain, and deploy them on Strider's legged robots, including mule2, mule3 and R1.
+    The policies walk on stairs, slopes and rough terrain. On the robot, the policy runs
+    at 50 Hz with ONNX Runtime on an on-board Intel NUC i7, and ROS 2 and Debian packages
+    roll it out across the fleet.
+  tags: ["PPO", "Isaac Lab", "RSL-RL", "ONNX Runtime", "ROS 2"]
+
+- key: perceptive_world_model
+  label: "ẑₜ₊₁ = f_φ(zₜ, aₜ)"
+  title: "Perceptive Locomotion and World Models"
+  summary: >-
+    I extended VIP-Loco perceptive locomotion in Isaac Lab. The policy fuses depth images
+    and proprioception into world-model features. Behind those features, I added a
+    JEPA-style latent world model to RSL-RL that predicts future states in a learned
+    latent space, not in pixels. The original VIP-Loco results were in simulation only.
+    Our vision policies run on two robots, mule2 and mule3.
+  tags: ["VIP-Loco", "JEPA", "Depth Perception", "World Models"]
+
+- key: actuator_sysid
+  label: "τ̂ = f_φ(q, q̇, τ_cmd)"
+  title: "Actuator System Identification"
+  summary: >-
+    I calibrate joint-space DC-motor models with CMA-ES system identification (PACE), so
+    that the simulated actuators match the measured ones. I also trained a learned
+    actuator network on dynamometer data and compared it offline with the PACE models.
+    Domain randomization over friction, payload and actuator dynamics covers what we
+    cannot model well.
+  tags: ["PACE", "CMA-ES", "Actuator Networks", "Domain Randomization"]
+
+- key: test_and_safety
+  label: "ΔT_peak ↓ 20%"
+  title: "Test Rigs and Safe Deployment"
+  summary: >-
+    I built a dual-actuator dynamometer with inline torque sensing (±180 Nm, 0 to 180 RPM)
+    and motor and MOSFET thermal capture. A validation gate blocks a hardware run until a
+    policy passes a cross-simulator check (Isaac Sim to Gazebo) and metric thresholds. A
+    hardware-replay pipeline scores policies with cost of transport, Jensen-Shannon
+    divergence and kinematic RMSE. A safety-constrained thermal reward cut the peak motor
+    temperature rise by 20%.
+  tags: ["Dynamometer", "Validation Gate", "Hardware Replay", "Thermal Safety"]
+
+- key: fleet_and_team
+  label: "run_id → dataset"
+  title: "Fleet Data and Team"
+  summary: >-
+    A Run-ID procedure links every hardware test back into RL training, so deployment
+    data is no longer thrown away. A fleet dashboard tracks each robot's capability in
+    distance, endurance, slope and payload. I lead the controls team: code review, sprint
+    planning, a rubric-based technical hiring process, and mentoring engineers into
+    subsystem ownership.
+  tags: ["Fleet Analytics", "Reproducibility", "Team Leadership"]

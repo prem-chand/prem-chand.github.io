@@ -1,0 +1,8 @@
+{{- /* One work or project entry. Context: a map from data/work.yaml or data/projects.yaml */ -}}
+<article class="entry">
+  <p class="entry-eq">{{ .label }}</p>
+  <h3 class="entry-title">{{ .title }}</h3>
+  <p class="entry-body">{{ .summary }}</p>
+  {{ with .tags }}<p class="entry-tags">{{ delimit . " · " }}</p>{{ end }}
+  {{ with .link }}<div class="entry-links"><a href="{{ . }}" class="chip" rel="noopener noreferrer">code ↗<span class="visually-hidden"> for {{ $.title }}</span></a></div>{{ end }}
+</article>

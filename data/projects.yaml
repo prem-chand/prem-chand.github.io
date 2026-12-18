@@ -1,0 +1,9 @@
+# Personal projects. Only public work with a real link.
+- key: robot_playground
+  label: "MuJoCo"
+  title: "robot-playground"
+  summary: >-
+    A public MuJoCo simulation platform for wheeled, legged and arm robots, with classical
+    and RL controllers.
+  tags: ["MuJoCo", "RL", "Classical Control"]
+  link: "https://github.com/prem-chand/robot-playground"

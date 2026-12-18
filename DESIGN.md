@@ -47,7 +47,7 @@ All text colours pass WCAG AA (4.5:1). Print styles switch to black on white.
 - **Chips**: rounded outline pills for `pdf ↗`, `abstract ▾`, `bibtex ▾`.
 - **Topics**: filled pills on the home page.
 - **Buttons**: rounded pills; the first action is filled with the accent.
-- **Research directions** show their equation in the accent colour above the title.
+- **Work items and projects** show their equation in the accent colour above the title.
 
 ## Background (`assets/js/flowfield.js`)
 - Systems: Van der Pol (default), damped pendulum, Duffing double well, Hopf normal form.
@@ -56,6 +56,7 @@ All text colours pass WCAG AA (4.5:1). Print styles switch to black on white.
 - Pauses when the tab is hidden. With `prefers-reduced-motion`, draws one still set of streamlines.
 
 ## Content sources
-- Publications: `data/publications.yaml` (home shows those with `selected: true`; all on `/research/`).
-- Research directions: `data/directions.yaml`.
+- Publications: `data/publications.yaml` (all on `/work/`).
+- Current work: `data/work.yaml` (home shows the first 4; all on `/work/`).
+- Projects: `data/projects.yaml`.
 - Headline and topics: `hugo.toml` `[params]`.

@@ -54,8 +54,6 @@ Three layers operate at different timescales. MPC runs at ≈30–50 Hz and deci
         → moves feet when they are not in contact
 ```
 
-![MPC control block diagram](/images/_mpc_block.jpg)
-
 > MPC does **not** output joint torques.
 > It outputs _forces at the feet_.
 

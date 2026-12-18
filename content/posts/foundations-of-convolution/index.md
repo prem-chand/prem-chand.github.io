@@ -47,9 +47,7 @@ For images, we extend this to two dimensions:
 
 $$(X * W)[i,j] = \sum_{m} \sum_{n} X[i-m, j-n] \cdot W[m, n]$$
 
-The kernel slides across both height and width dimensions:
-
-![2D Convolution Operation Example](conv_op.png)
+The kernel slides across both height and width dimensions.
 
 ## Cross-Correlation vs Convolution: Why CNNs "Cheat"
 
@@ -90,8 +88,6 @@ When you slide a 3×3 kernel across a 5×5 image, the output shrinks to 3×3. Th
 - Pad so every input pixel is visited by every kernel position
 - Output is larger than input
 - Padding amount: $k - 1$ on each side
-
-![Same Padding Example - 3×3 kernel on 5×5 input](padding.png)
 
 ## Stride: Controlling the Step Size
 

@@ -1,0 +1,34 @@
+# Research directions on the research page. Keep every line true to work Prem has done.
+- key: sim2real_rl
+  label: "max_θ E[ Σ γᵗ r(s_t, a_t) ]"
+  title: "Reinforcement Learning That Survives Hardware"
+  summary: >-
+    Training locomotion policies in simulation, then closing the gap to the real robot:
+    randomizing what we can't model well, and building the test rigs and pipelines that
+    tell us whether a policy is ready for hardware.
+  tags: ["PPO", "Domain Randomization", "Sim-to-Real"]
+
+- key: actuator_sysid
+  label: "τ̂ = f_φ(q, q̇, τ_cmd)"
+  title: "Actuator Characterization"
+  summary: >-
+    Measuring how real actuators behave (friction, backlash, heating) so that the simulator
+    a policy trains in matches the robot it runs on.
+  tags: ["System Identification", "Dynamometers", "Actuator Modeling"]
+
+- key: legged_locomotion
+  label: "ẋ = f(x, u, λ)"
+  title: "Legged Locomotion"
+  summary: >-
+    Bipedal and quadrupedal walking: gait design, balance recovery, and what changes when a
+    robot has to react to terrain it has never seen.
+  tags: ["Quadrupeds", "Bipeds", "Model Predictive Control"]
+
+- key: gait_switching
+  label: "σ(t) ∈ {1, …, N}"
+  title: "Adaptive Gait Switching (graduate research)"
+  summary: >-
+    At the University of Delaware: supervisors that switch among controllers or movement
+    primitives mid-stride, adapting a walking biped to unknown payloads and to a human
+    leader's intent, with PAC-Bayes generalization guarantees.
+  tags: ["Supervisory Control", "DMPs", "PAC-Bayes"]

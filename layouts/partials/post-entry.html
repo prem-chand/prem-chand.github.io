@@ -1,0 +1,9 @@
+{{- /* One post in a list. Context: a page */ -}}
+<article class="entry">
+  <p class="entry-label">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+    {{ with .Params.categories }} · <span class="key">{{ index . 0 }}</span>{{ end }} · {{ .ReadingTime }} min read
+  </p>
+  <h3 class="entry-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  {{ with .Description }}<p class="entry-body">{{ . }}</p>{{ else }}{{ with .Summary }}<p class="entry-body">{{ . | plainify | truncate 180 }}</p>{{ end }}{{ end }}
+</article>

@@ -1,0 +1,15 @@
+# Netlify builds pull request previews only. The live site is built and
+# deployed by .github/workflows/hugo.yml. Keep HUGO_VERSION in step with it.
+[build]
+  publish = "public"
+  command = "hugo --gc --minify"
+
+[build.environment]
+  HUGO_VERSION = "0.153.0"
+  HUGO_ENV = "production"
+
+[context.deploy-preview]
+  command = "hugo --gc --minify -b $DEPLOY_PRIME_URL"
+
+[context.branch-deploy]
+  command = "hugo --gc --minify -b $DEPLOY_PRIME_URL"

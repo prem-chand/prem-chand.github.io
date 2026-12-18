@@ -50,7 +50,7 @@ All text colours pass WCAG AA (4.5:1). Print styles switch to black on white.
 - **Work items and projects** show their equation in the accent colour above the title.
 
 ## Background (`assets/js/flowfield.js`)
-- Systems: Van der Pol (default), damped pendulum, Duffing double well, Hopf normal form.
+- Systems: Van der Pol (default), damped pendulum, Duffing double well, Hopf normal form, Lorenz attractor (3D, drawn in the x-z plane).
   Choice saved in `localStorage` (`flow`).
 - Click empty background to release a tracer (up to 3). Press `c` to clear.
 - Pauses when the tab is hidden. With `prefers-reduced-motion`, draws one still set of streamlines.
